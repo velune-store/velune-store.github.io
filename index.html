@@ -82,7 +82,6 @@ footer p{opacity:.9;font-size:15px}
       <span class="tag">وصل حديثًا</span>
       <h3 style="color:var(--olive);margin:6px 0">هودي VELUNE <span class="note">(للجنسين)</span></h3>
       <p>قصّة واسعة مريحة للجنسين، قبعة، جيب أمامي على شكل ورقة، وشعار VELUNE مطرّز.</p>
-      <p class="note">وصف القماش والخامة سيُعدَّل حسب المنتج الفعلي.</p>
       <ul class="rows" style="margin-top:10px">
         <li><span>السعر</span><span><s style="color:#8a7a6a">١٤٠٠ ج.م</s> <b style="color:var(--burg);font-size:1.3em">٨٥٠ ج.م</b></span></li>
         <li><span>المقاسات</span><span style="text-align:start">المقاس 1: ٥٥ إلى ٨٠ كجم<br>المقاس 2: ٨٠ إلى ٩٠ كجم</span></li>
@@ -163,7 +162,7 @@ function hoodie(body){return `
 <path d="M50 238 L92 242 M250 238 L208 242 M92 262 Q150 275 208 262" stroke="#0002" stroke-width="6" fill="none" stroke-linecap="round"/>
 <text x="150" y="215" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="3" fill="#f6eddf" opacity="0">V</text>
 </g>`}
-function copyNum(b){const t='01012940663';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{}).finally(()=>{b.textContent='تم النسخ';setTimeout(()=>b.textContent='نسخ الرقم',1800)})}
+function copyNum(b){const t='01012940663';const done=ok=>{b.textContent=ok?'تم النسخ':'انسخ الرقم يدويًا';if(!ok){const s=document.getElementById('payn'),r=document.createRange();r.selectNodeContents(s);const g=getSelection();g.removeAllRanges();g.addRange(r)}setTimeout(()=>b.textContent='نسخ الرقم',ok?1800:4000)};const fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb()))}else{done(fb())}}
 
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
